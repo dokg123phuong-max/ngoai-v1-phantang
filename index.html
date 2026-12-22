@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem('color-scheme');
+      if (saved === 'dark' || saved === 'light') {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+        document.documentElement.dataset.theme = saved;
+      }
+    } catch {}
+  </script>
+  <title>Ngoại V1 • 4 Cấp độ</title>
+  <meta name="description" content="Luyện thi Ngoại Cơ Sở Vòng 1 phân tầng 4 cấp độ offline.">
+  <meta name="theme-color" content="#4338ca">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Ngoại 4T">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <button type="button" id="btnBackHomeTop" class="back-btn" hidden aria-label="Về trang chủ">← Trang chủ</button>
+        <button type="button" id="btnHome" class="brand" aria-label="Về trang chủ">
+          <span class="brand-badge" aria-hidden="true">4T</span>
+          <span class="brand-text">
+            <strong>Ngoại V1 • 4 Cấp độ</strong>
+            <small id="topSubtitle">4 cấp độ • 7 chuyên khoa</small>
+          </span>
+        </button>
+      </div>
+      <div class="topbar-actions">
+        <span id="timerPill" class="timer-pill" hidden>30:00</span>
+        <button type="button" id="btnSearchOpen" class="icon-btn" aria-label="Tìm câu hỏi" title="Tìm câu hỏi">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+        <button type="button" id="btnSettings" class="icon-btn" aria-label="Cài đặt" title="Cài đặt">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="progress-track" id="topProgressWrap" hidden>
+      <div class="progress-fill" id="topProgressFill"></div>
+    </div>
+  </header>
+
+  <main id="appMain" class="container"></main>
+
+  <nav id="quizBottomBar" class="bottom-bar" hidden aria-label="Điều hướng câu hỏi">
+    <button type="button" id="btnPrev" class="nav-btn">← Trước</button>
+    <button type="button" id="btnGrid" class="nav-btn nav-btn-mid">
+      <span id="gridCounter">1 / 1</span>
+    </button>
+    <button type="button" id="btnNext" class="nav-btn nav-btn-primary">Tiếp →</button>
+  </nav>
+
+  <!-- Settings Dialog -->
+  <dialog id="settingsDialog" closedby="any" aria-labelledby="settingsTitle">
+    <div class="dialog-head">
+      <h1 id="settingsTitle">Cài đặt</h1>
+      <form method="dialog"><button type="submit" class="close-x" aria-label="Đóng">✕</button></form>
+    </div>
+    <div class="dialog-body">
+      <section class="setting-group">
+        <span class="setting-label">Giao diện</span>
+        <div class="segmented" role="group" aria-label="Chọn giao diện">
+          <button type="button" class="seg-btn" data-theme="system">Hệ thống</button>
+          <button type="button" class="seg-btn" data-theme="light">Sáng</button>
+          <button type="button" class="seg-btn" data-theme="dark">Tối</button>
+        </div>
+      </section>
+      <section class="setting-group">
+        <label class="switch-row">
+          <span>Trộn thứ tự câu hỏi</span>
+          <input type="checkbox" id="chkShuffleQ">
+        </label>
+        <label class="switch-row">
+          <span>Trộn thứ tự đáp án</span>
+          <input type="checkbox" id="chkShuffleOpt">
+        </label>
+        <label class="switch-row">
+          <span>Tự động hiện giải thích</span>
+          <input type="checkbox" id="chkAutoExplain" checked>
+        </label>
+      </section>
+      <section class="setting-group danger-zone">
+        <button type="button" id="btnResetProgress" class="btn-danger">Xóa toàn bộ tiến độ (Reset trắng)</button>
+      </section>
+    </div>
+  </dialog>
+
+  <!-- Question Grid Navigator Dialog -->
+  <dialog id="gridDialog" closedby="any" aria-labelledby="gridTitle">
+    <div class="dialog-head">
+      <h1 id="gridTitle">Danh sách câu hỏi</h1>
+      <form method="dialog"><button type="submit" class="close-x" aria-label="Đóng">✕</button></form>
+    </div>
+    <div class="dialog-body">
+      <div class="grid-tools" id="gridTools">
+        <button type="button" id="btnGridFilterUndone" class="seg-btn">Chỉ chưa làm</button>
+        <button type="button" id="btnGridResetScope" class="seg-btn seg-btn-danger" hidden>Làm lại mục này</button>
+        <button type="button" id="btnGridHome" class="seg-btn">← Trang chủ</button>
+      </div>
+      <div class="grid-legend">
+        <span><i class="dot dot-cur"></i>Đang xem</span>
+        <span><i class="dot dot-ok"></i>Đúng</span>
+        <span><i class="dot dot-err"></i>Sai</span>
+        <span><i class="dot dot-ans"></i>Đã chọn</span>
+      </div>
+      <div id="gridCells" class="q-grid"></div>
+      <div id="gridSubmitWrap" class="grid-submit-wrap" hidden>
+        <button type="button" id="btnSubmitExamFromGrid" class="btn-primary btn-full">Nộp bài thi</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Search Dialog -->
+  <dialog id="searchDialog" closedby="any" aria-labelledby="searchTitle">
+    <div class="dialog-head">
+      <h1 id="searchTitle">Tìm câu hỏi</h1>
+      <form method="dialog"><button type="submit" class="close-x" aria-label="Đóng">✕</button></form>
+    </div>
+    <div class="dialog-body">
+      <input type="search" id="searchInput" class="search-input" placeholder="Nhập từ khóa..." autofocus>
+      <div id="searchResults" class="search-results"></div>
+    </div>
+  </dialog>
+
+  <!-- Golden Cheat-Sheet Dialog -->
+  <dialog id="cheatDialog" closedby="any" aria-labelledby="cheatTitle">
+    <div class="dialog-head">
+      <h1 id="cheatTitle">Bảng Con số Vàng</h1>
+      <form method="dialog"><button type="submit" class="close-x" aria-label="Đóng">✕</button></form>
+    </div>
+    <div id="cheatBody" class="dialog-body"></div>
+  </dialog>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
