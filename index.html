@@ -22,6 +22,9 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -53,6 +56,7 @@
   </header>
 
   <main id="appMain" class="container"></main>
+  <footer class="bc-footer"><strong>BeanChaos</strong></footer>
 
   <nav id="quizBottomBar" class="bottom-bar" hidden aria-label="Điều hướng câu hỏi">
     <button type="button" id="btnPrev" class="nav-btn">← Trước</button>
@@ -90,6 +94,18 @@
           <span>Tự động hiện giải thích</span>
           <input type="checkbox" id="chkAutoExplain" checked>
         </label>
+      </section>
+            <section class="setting-group bc-account-box">
+        <span class="setting-label">Tài khoản Google • BeanChaos</span>
+        <div class="bc-account-meta">
+          <strong id="bcAccountEmail">Đang kiểm tra...</strong>
+          <small id="bcDeviceLabel">Thiết bị hiện tại</small>
+          <small id="bcSyncStatus" class="bc-sync-status">Đang kết nối đồng bộ...</small>
+        </div>
+        <div class="bc-account-actions">
+          <a href="https://ngoai-v1.dokg123phuong.workers.dev/admin" id="bcAdminLink" class="btn-secondary bc-link-btn" hidden>Quản trị Admin</a>
+          <button type="button" id="btnLogoutDevice" class="btn-secondary bc-logout-btn">Đăng xuất máy này</button>
+        </div>
       </section>
       <section class="setting-group danger-zone">
         <button type="button" id="btnResetProgress" class="btn-danger">Xóa toàn bộ tiến độ (Reset trắng)</button>
@@ -143,7 +159,6 @@
     <div id="cheatBody" class="dialog-body"></div>
   </dialog>
 
-  <script src="questions.js"></script>
-  <script src="app.js"></script>
+  <script src="auth-gate.js"></script>
 </body>
 </html>
